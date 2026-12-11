@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Baby ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:linear-gradient(135deg,#fff0f4,#f8dce9,#f6e8f8);
+ color:#82566a;font-family:'DM Sans',sans-serif;
+ text-align:center;
+}
+main{max-width:700px;margin:auto;padding:65px 22px}
+h1{font:500 clamp(45px,9vw,72px) 'Playfair Display',serif;color:#ad6682}
+.tag{letter-spacing:4px;font-size:11px;color:#b77e96}
+p{line-height:1.9}
+.heart{font-size:48px;margin:25px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+button{
+ border:0;border-radius:30px;padding:15px 28px;
+ background:#bd7792;color:white;cursor:pointer;font-size:15px;
+}
+button:hover{background:#a45e7c}
+.envelope{font-size:85px;cursor:pointer;margin:20px}
+.letter{
+ display:none;background:#fffaf8;padding:30px;
+ border-radius:20px;text-align:left;line-height:2;
+ margin:35px auto;box-shadow:0 10px 35px #b77e9625;
+ animation:show .7s ease;max-width:560px;
+}
+@keyframes show{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+h2{font:500 30px 'Playfair Display',serif;color:#b16d88;text-align:center}
+.signature{text-align:right;font:italic 22px 'Playfair Display',serif}
+#surprise{display:none;margin-top:35px}
+footer{margin-top:65px;font-size:12px;color:#b58b9e}
+</style>
+</head>
+<body>
+<main>
+ <div class="tag">A LITTLE SURPRISE FOR YOU</div>
+ <h1>Happy Birthday,<br>Baby ♡</h1>
+ <p>Today is your special day.<br>
+ I made something just for you.</p>
+ <div class="heart">♡</div>
+ <p>Someone has a little surprise waiting...</p>
+ <div class="envelope" onclick="openLetter()">💌</div>
+ <button onclick="openLetter()">Open Your Letter ♡</button>
+
+ <div class="letter" id="letter">
+  <h2>To My Dearest Baby ♡</h2>
+  <p>Happy birthday, my love!</p>
+  <p>I wish I could be beside you today, hold your hand and celebrate this beautiful day together.</p>
+  <p>Even though distance keeps us apart, please remember that you're always close to my heart.</p>
+  <p>Thank you for being part of my life. Thank you for your smiles, your love, and all the little things that make my days better.</p>
+  <p>I hope this new chapter brings you endless happiness, good health, beautiful memories, and everything your heart wishes for.</p>
+  <p>One day, I hope I can celebrate your birthday right beside you. Until then, I'll keep loving you from wherever I am.</p>
+  <p>Happy birthday once again, Baby. I love you. ♡</p>
+  <div class="signature">With all my love,<br>Yours ♡</div>
+ </div>
+
+ <div id="surprise">
+  <div style="font-size:75px">🎂</div>
+  <h2>Make a wish, Baby!</h2>
+  <p>Sending you a thousand hugs and kisses. ♡</p>
+  <button onclick="celebrate()">One More Surprise! 🎉</button>
+ </div>
+ <footer>Made with love, just for you ♡</footer>
+</main>
+<script>
+function openLetter(){
+ document.getElementById('letter').style.display='block';
+ document.getElementById('surprise').style.display='block';
+ document.getElementById('letter').scrollIntoView({behavior:'smooth'});
+}
+function celebrate(){
+ const emojis=['💗','💕','❤️','✨','🌸','🎉'];
+ for(let i=0;i<45;i++){
+  let el=document.createElement('div');
+  el.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  el.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;font-size:25px;pointer-events:none;animation:fall ${2+Math.random()*3}s linear forwards`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5000);
+ }
+}
+</script>
+<style>
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+</style>
+</body>
+</html>
